@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to make a halftime loop in FL Studio Mobile | Halftime Lab</title>
+  <meta name="description" content="Export four bars from FL Studio Mobile, make a halftime WAV in your browser and put it back on the beat. Includes timing fixes for drifting loops.">
+  <link rel="canonical" href="https://logunderscoren.github.io/halftime-lab/halftime-in-fl-studio-mobile.html">
+  <meta property="og:title" content="How to make a halftime loop in FL Studio Mobile">
+  <meta property="og:description" content="Give a melody a slower feel while keeping your drums at the original tempo.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://logunderscoren.github.io/halftime-lab/halftime-in-fl-studio-mobile.html">
+  <meta property="og:image" content="https://logunderscoren.github.io/halftime-lab/og.png">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="guide">
+  <a href="./">← Halftime Lab</a>
+  <h1>How to make a halftime loop in FL Studio Mobile</h1>
+  <p>Try this on a melody over drums. You’ll slow the melody to half speed and drop its pitch by an octave while leaving the beat running at full speed. Four bars at 120 BPM will still last eight seconds.</p>
+
+  <h2>1. Export four bars</h2>
+  <ol>
+    <li>Note the project BPM. Solo the melody in the Playlist so the drums stay out of the file. Select four whole bars on the timeline, from the start of bar 1 to the start of bar 5, for example.</li>
+    <li>Open the Home panel and tap <strong>SONGS → Save</strong>. Choose <strong>WAV</strong>. Include the tempo in the name, like <code>keys-120bpm.wav</code>. Use <strong>SEND</strong> to choose a destination you can reach from your browser’s file picker.</li>
+    <li>Tap <strong>SAVE</strong>. Set <strong>Render Mode → Selection</strong> and <strong>Tail Rendering → Cut remainder</strong>. For a reverb tail that carries across the loop point, try <strong>Wrap remainder</strong>. Finish the render.</li>
+  </ol>
+
+  <h2>2. Process the melody</h2>
+  <ol>
+    <li>Open <a href="./">Halftime Lab</a> and choose the WAV. Check the BPM against the project. The tool reads tempo hints from filenames. It does not detect the beat by listening.</li>
+    <li>Select <strong>Halftime</strong>, set the gate to <strong>Off</strong> and start with <strong>100% mix</strong>. Leave the first-beat offset at zero for a bar-aligned export.</li>
+    <li>Press play and compare <strong>Before</strong> and <strong>After</strong>. Halftime stretches the first two beats of each 4/4 bar over all four beats. If an important note on beat three disappears, try <strong>Halftime x2</strong> to restart the effect halfway through each bar.</li>
+    <li>Download the WAV. Keep the project at its original BPM.</li>
+  </ol>
+
+  <h2>3. Put the WAV back on the grid</h2>
+  <ol>
+    <li>In FL Studio Mobile, open <strong>SONGS → Import</strong> and pick the new WAV from Downloads. On iOS you can also long-press the file in Files and share it with FL Studio Mobile.</li>
+    <li>In the Playlist, tap <strong>+ → Audio Clip</strong>. Look in <strong>My Samples</strong> for the imported WAV. If you saved it elsewhere, check <strong>My Tracks</strong> or <strong>My Recordings</strong>.</li>
+    <li>Line up the clip’s left edge with the original downbeat. Turn off solo, mute the original melody and play through the loop boundary with the drums.</li>
+  </ol>
+
+  <h2>If the timing sounds wrong</h2>
+  <p><strong>The effect drifts further off each bar.</strong> Reopen the original WAV and enter the exact project tempo. For a 140 BPM project use 140, even if the melody feels like 70. Download a fresh render and replace the clip.</p>
+  <p><strong>Every beat is late by the same amount.</strong> Check the clip’s position first. If the WAV contains a lead-in, set the first-beat offset to the delay before the first downbeat and render again. The offset moves the effect grid, so you’ll still need to align the downbeat in the Playlist.</p>
+  <p><strong>The clip ends early or late.</strong> Check that the source spans whole bars. In 4/4, duration in seconds equals bars × 240 ÷ BPM. Re-export the selection without an extra tail and import the result at its original length.</p>
+
+  <h2>Image-Line manual</h2>
+  <ul>
+    <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-mobile-online-manual/html/plugins/FL%20Studio%20Mobile_HomePanel.htm">Saving and rendering audio</a></li>
+    <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-mobile-online-manual/html/plugins/FL%20Studio%20Mobile_HomePanel_Files.htm">Importing and locating your files</a></li>
+    <li><a href="https://www.image-line.com/fl-studio-learning/fl-studio-mobile-online-manual/html/plugins/FL%20Studio%20Mobile_Playlist.htm">Working with Playlist tracks and clips</a></li>
+  </ul>
+  <a href="./">Open Halftime Lab →</a>
+</main>
+</body>
+</html>

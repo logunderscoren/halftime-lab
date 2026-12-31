@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Online Halftime Effect: Halftime, Stutter &amp; Reverse a WAV</title>
+<meta name="description" content="Add halftime, stutter, reverse, tape stop or a trance gate to any loop in your browser. Free WAV download, no sign-up, no upload.">
+<link rel="canonical" href="https://logunderscoren.github.io/halftime-lab/">
+<meta property="og:url" content="https://logunderscoren.github.io/halftime-lab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Halftime Lab — Free Online Loop Effects">
+<meta property="og:description" content="Drop in a loop. Get halftime, stutter or reverse. Download a WAV. Your audio never leaves your browser.">
+<meta property="og:image" content="https://logunderscoren.github.io/halftime-lab/og.png">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Halftime Lab","applicationCategory":"MultimediaApplication","operatingSystem":"Any","url":"https://logunderscoren.github.io/halftime-lab/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+<header><h1><i></i>Halftime Lab</h1><small class="led">Local processing</small></header>
+<section id="deck" aria-label="Loop processor">
+<div class="source">
+<strong id="name">Loading loop…</strong>
+<span class="drop">Drop audio here</span><button id="demo">Try the demo loop</button>
+<button id="pick"><svg viewBox="0 0 24 24"><path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6"/></svg>Load audio</button>
+<input id="file" type="file" accept="audio/*" hidden>
+</div>
+<div class="screen">
+<canvas aria-label="Original and processed waveforms with four-beat bar markers"></canvas>
+<div id="cursor"></div>
+</div>
+<div class="transport">
+<button id="play" disabled>▶ Play</button><span id="clock">0:00 / 0:08</span>
+<div class="switch"><button id="before" aria-pressed="false">Before</button><button id="after" aria-pressed="true">After</button></div>
+<button id="save" disabled><svg viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 16v5h16v-5"/></svg>Export WAV</button>
+</div>
+<div id="status" role="status"></div>
+<div id="thanks" hidden><a href="#app">Aether Studio for Android</a> · <a href="#kit">Drop &amp; Transition Kit</a></div>
+<div class="bank" role="group" aria-labelledby="tl"><h2 id="tl">Time</h2><div id="time" class="pads"></div></div>
+<div class="bank green" role="group" aria-labelledby="gl"><h2 id="gl">Gate</h2><div id="gate" class="pads"></div></div>
+<div class="controls">
+<div><label for="bpm">Tempo · BPM</label><div class="row"><input id="bpm" type="number" min="40" max="300" step="any" value="120"><button id="tap" aria-label="Tap tempo">Tap</button></div></div>
+<div><label for="offset">First beat · ms</label><input id="offset" type="number" min="0" step="any" value="0"></div>
+<div><label for="mix">Mix <output id="amount">100%</output></label><input id="mix" type="range" min="0" max="100" value="100"></div>
+</div>
+</section>
+<p class="hint">Drop audio anywhere or use Load audio · Up to 60 MB and 6 minutes · <span id="rate"></span></p>
+<article>
+<h2>Make a halftime loop</h2>
+<p>Load your loop, enter its BPM or tap along, then press Play. Choose one time pad and one gate. Switch between Before and After to compare, then export the After mix as a 16-bit WAV.</p>
+<a href="halftime-in-fl-studio-mobile.html">How to use halftime in FL Studio Mobile →</a>
+<h2>Questions</h2>
+<details><summary>Does my audio get uploaded?</summary>No. Your audio stays in this browser. It decodes the first two channels at the browser audio rate, so the sample rate may change.</details>
+<details><summary>Why are the effects out of sync?</summary>Each pattern lasts four beats. We read BPM hints like 140bpm from filenames. Otherwise enter the original tempo yourself. Set First beat to the milliseconds of silence before the downbeat. A partial final bar plays straight for reverse effects.</details>
+<details><summary>Does halftime change the length?</summary>No. Halftime reads the first half of each bar at half speed, dropping pitch by an octave. Halftime x2 restarts that effect halfway through each bar. Mix blends the effect with the original.</details>
+<h2>More for producers</h2>
+<p><a id="app" href="https://extraordinary-cassata-a555fd.netlify.app/?utm_source=halftime-lab&amp;utm_medium=tool&amp;utm_campaign=app">Do this offline on Android.</a> Aether Studio adds 36 time patterns, a wavetable synth and curve effects. Free trial, $5 once for Pro.</p>
+<p><a id="kit" href="https://payhip.com/b/KzwJ5?utm_source=halftime-lab&amp;utm_medium=tool&amp;utm_campaign=kit">Drop &amp; Transition Kit:</a> 17 tempo-synced WAVs for any DAW. $7.</p>
+<a href="https://github.com/logunderscoren/halftime-lab">Source on GitHub</a>
+</article>
+</main></body></html>
